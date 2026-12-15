@@ -12,7 +12,7 @@
    PICTURE: a live node graph (React) — ESP32 board in the middle, every part wired to its exact pin.
    COLOUR and TYPE: concrete-paper ground, slate board, parking-line yellow for focus; Archivo + IBM Plex.
    LAYOUT: tabs on top, canvas left, explanation panel right; panel drops under the canvas on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#f3f2ec,#0e1317);--panel:light-dark(#ffffff,#151c21);--ink:light-dark(#141e26,#e6ebee);--mute:light-dark(#5b6770,#95a2ab);--line:light-dark(#d8d6cc,#29333a);--grid:light-dark(#d9d7cb,#1d262c);--board:#1c2a33;--acc:#f5b800;--gnd:light-dark(#2b3237,#b4bec4);--dec:light-dark(#fffaf0,#1d1b12);--alarm:light-dark(#fff0f0,#2a1517);--hh:118px}
+:root{color-scheme:light dark;--bg:light-dark(#eef2f1,#0b211e);--panel:light-dark(#ffffff,#10302b);--ink:light-dark(#13201d,#e6f2ef);--mute:light-dark(#5d6d69,#93ada7);--line:light-dark(#d9e3e0,#1f423c);--grid:light-dark(#d2dcd9,#163a34);--board:#0d2c27;--acc:#12b9a8;--gnd:light-dark(#2f3a3b,#b9c9c5);--dec:light-dark(#f9f1dc,#33290f);--alarm:light-dark(#feecec,#3a1c1e);--hh:118px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
@@ -21,6 +21,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 header{padding:14px max(2vw,14px) 0;border-bottom:1px solid var(--line);background:var(--panel)}
 .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 h1{font:800 32px/1.05 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+h1::before{content:"P";display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;vertical-align:-3px;border-radius:9px;background:linear-gradient(150deg,#2fd3bf,#0f8f82);color:#fff;font:800 20px/1 Archivo,sans-serif;box-shadow:0 3px 8px -2px rgba(18,185,168,.55)}
+.tab[aria-selected=true]{color:light-dark(#0f6f66,#6fe1d0)}
 .sub{color:var(--mute);font-size:15px}
 .tabs{display:flex;gap:2px;overflow-x:auto;margin-top:8px}
 .tab{flex:none;min-height:44px;padding:0 14px;border:0;background:none;border-bottom:3px solid transparent;font-weight:600;color:var(--mute);cursor:pointer}
@@ -60,7 +62,7 @@ svg.edges{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;p
 .fn{display:flex;flex-direction:column;justify-content:center;padding:8px 12px;gap:2px}
 .fn .nt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .fn .ns{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
-.fn.dec{background:var(--dec);border-style:dashed;border-color:light-dark(#c9a227,#8a7420)}
+.fn.dec{background:var(--dec);border-style:dashed;border-color:light-dark(#c46d0f,#d98a2b)}
 .fn.alarm{background:var(--alarm);border-color:#d7263d}
 .fn.start{background:var(--board);color:#fff;border-color:#0b1216}.fn.start .ns{color:#a9bac5}
 .fn.ext{border-radius:22px}
@@ -71,7 +73,7 @@ svg.edges{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;p
 .tools{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;pointer-events:none}
 .tools>*{pointer-events:auto}
 .tb{min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:13px;font-weight:500;cursor:pointer}
-.tb[aria-pressed=true]{background:var(--acc);color:#17140a;border-color:var(--acc)}
+.tb[aria-pressed=true]{background:var(--acc);color:#062a25;border-color:var(--acc)}
 select.tb{padding-right:28px}
 .legend{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;z-index:2;max-width:calc(100% - 20px)}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -96,10 +98,10 @@ pre{margin:0;background:light-dark(#f4f4f1,#0d1215);border:1px solid var(--line)
 .steps li{counter-increment:s;padding:8px 10px 8px 38px;position:relative;border-radius:8px;cursor:pointer;font-size:14px}
 .steps li::before{content:counter(s);position:absolute;left:8px;top:8px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);font:600 12px/19px "IBM Plex Sans";text-align:center}
 .steps li.cur{background:color-mix(in srgb,var(--acc) 22%,transparent)}
-.steps li.cur::before{background:var(--acc);border-color:var(--acc);color:#17140a}
+.steps li.cur::before{background:var(--acc);border-color:var(--acc);color:#062a25}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-weight:600;cursor:pointer}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#17140a}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#062a25}
 .doc{padding:26px max(4vw,16px) 60px;max-width:1240px;margin:0 auto}
 .doc h2{font-size:30px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px}
