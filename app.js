@@ -190,7 +190,7 @@ void loop() {                  // no delay() in here
   handleKeypad(); lighting();  gasMonitor();
   renderLcd();
 }` },
-slotir:{ t:'Slot IR sensors (P1–P4)', sum:'One FC-51 module faces down into each bay. Its output goes LOW when the car model is under it.',
+slotir:{ t:'Slot IR sensors (P1–P4)', sum:'One FC-51 module sits in the slot at the back of each bay, with its LED in the ring beside it. Its output goes LOW when the car model is under it.',
   kv:[['P1 · P2','GPIO36 (VP) · GPIO39 (VN)'],['P3 · P4','GPIO32 · GPIO33'],['Power','3V3 rail (keeps the output at 3.3 V)'],['Logic','LOW = occupied']],
   watch:['Slot LED with zero GPIO: a red LED + 1 kΩ from 3V3 to each sensor OUT. When the sensor pulls OUT low the LED lights — it follows the slot in hardware.','Turn the blue trimmer until the module’s own LED switches at about 2–3 cm from the car.','GPIO36/39 are input-only with no internal pull-up; the module’s own pull-up is enough.'],
   code:`const uint8_t SLOT_PIN[4] = {36, 39, 32, 33};
